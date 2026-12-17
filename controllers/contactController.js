@@ -1,4 +1,4 @@
-import { saveMessage } from "../services/messageService.js";
+import { sendMessage } from "../services/messageService.js";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clean = (v) =>
   String(v ?? "")
@@ -33,7 +33,7 @@ export async function submitContact(req, res, next) {
           message: "Please fix the highlighted fields.",
           errors,
         });
-    await saveMessage({ ...data, ip: req.ip });
+    await sendMessage(data);
     res
       .status(201)
       .json({
